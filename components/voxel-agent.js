@@ -1,6 +1,6 @@
 // Original voxel scene: a small robot "agent" at a desk next to a server rack.
 // Built from code (no external model), so it can be reused freely.
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback, useState } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
 import { VoxelContainer } from './voxel-agent-loader'
@@ -62,6 +62,7 @@ function buildScene(scene) {
 const VoxelAgent = () => {
   const refContainer = useRef()
   const refRenderer = useRef()
+  const [noWebGL, setNoWebGL] = useState(false)
 
   const handleWindowResize = useCallback(() => {
     const { current: renderer } = refRenderer
@@ -74,7 +75,14 @@ const VoxelAgent = () => {
     if (!container) return
     const scW = container.clientWidth
     const scH = container.clientHeight
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    let renderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch (e) {
+      // WebGL unavailable (hardware acceleration off, old GPU): show a still image instead
+      setNoWebGL(true)
+      return
+    }
     renderer.setPixelRatio(window.devicePixelRatio)
     renderer.setSize(scW, scH)
     renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -134,7 +142,14 @@ const VoxelAgent = () => {
     return () => window.removeEventListener('resize', handleWindowResize, false)
   }, [handleWindowResize])
 
-  return <VoxelContainer ref={refContainer} />
+  return (
+    <VoxelContainer ref={refContainer}>
+      {noWebGL && (
+        <img src={`${process.env.BASE_PATH || ''}/images/agent-scene.png`} alt="Voxel robot at a desk next to a server rack"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain' }} />
+      )}
+    </VoxelContainer>
+  )
 }
 
 export default VoxelAgent
