@@ -17,7 +17,7 @@ import {
 } from '@chakra-ui/react'
 import { HamburgerIcon } from '@chakra-ui/icons'
 import ThemeToggleButton from './theme-toggle-button'
-import { IoDocumentTextOutline, IoLogoGithub } from 'react-icons/io5'
+import { IoLogoGithub } from 'react-icons/io5'
 
 const base = process.env.BASE_PATH || ''
 
@@ -84,17 +84,6 @@ const Navbar = props => {
           </LinkItem>
           <LinkItem
             target="_blank"
-            href={`${base}/Luna_Dai_Resume.pdf`}
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoDocumentTextOutline />
-            Resume
-          </LinkItem>
-          <LinkItem
-            target="_blank"
             href="https://github.com/Jingyued"
             display="inline-flex"
             alignItems="center"
@@ -123,9 +112,6 @@ const Navbar = props => {
                 </MenuItem>
                 <MenuItem as={MenuLink} href="/works">
                   Works
-                </MenuItem>
-                <MenuItem as={Link} href={`${base}/Luna_Dai_Resume.pdf`} target="_blank">
-                  Resume
                 </MenuItem>
                 <MenuItem as={Link} href="https://github.com/Jingyued" target="_blank">
                   GitHub

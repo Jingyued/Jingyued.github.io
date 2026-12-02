@@ -4,7 +4,7 @@ import {
   useColorModeValue
 } from '@chakra-ui/react'
 import { ChevronRightIcon, EmailIcon } from '@chakra-ui/icons'
-import { IoLogoLinkedin, IoLogoGithub, IoDocumentTextOutline } from 'react-icons/io5'
+import { IoLogoLinkedin, IoLogoGithub } from 'react-icons/io5'
 import Paragraph from '../components/paragraph'
 import { BioSection, BioYear } from '../components/bio'
 import Layout from '../components/layouts/article'
@@ -125,13 +125,6 @@ const Home = () => (
             <Link href="mailto:lunadaicode@gmail.com">
               <Button variant="ghost" colorScheme="teal" leftIcon={<EmailIcon />}>
                 lunadaicode@gmail.com
-              </Button>
-            </Link>
-          </ListItem>
-          <ListItem>
-            <Link href={`${base}/Luna_Dai_Resume.pdf`} target="_blank">
-              <Button variant="ghost" colorScheme="teal" leftIcon={<IoDocumentTextOutline />}>
-                Resume (PDF)
               </Button>
             </Link>
           </ListItem>
